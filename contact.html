@@ -3,164 +3,495 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Contact | Adhish Bhandari</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <meta
-    name="description"
-    content="Contact Adhish Bhandari through email, GitHub, LinkedIn, or Instagram."
-  />
+  <style>
+    :root {
+      --red-orange: #F72200;
+      --red-orange-deep: #D81B00;
+      --snow-white: #FFFFFF;
+      --acid-yellow: #D9FF00;
+    }
 
-  <meta property="og:title" content="Contact | Adhish Bhandari" />
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <meta
-    property="og:description"
-    content="Contact Adhish Bhandari through email, GitHub, LinkedIn, or Instagram."
-  />
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--red-orange);
+      color: var(--snow-white);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
 
-  <meta property="og:type" content="website" />
+    .font-poster {
+      font-family: 'Archivo Black', Impact, sans-serif;
+      text-transform: uppercase;
+      line-height: 0.86;
+      letter-spacing: -0.025em;
+    }
 
-  <link rel="stylesheet" href="style.css" />
+    .font-mono-clean {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Crisp Subtle Square Grid on Red-Orange */
+    .red-grid-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--red-orange);
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(255, 92, 51, 0.45) 0%, transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 54px 54px, 54px 54px;
+    }
+
+    /* Pill Nav Links (Matching Screenshot Top Bar) */
+    .nav-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 0.36rem 1.05rem;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--snow-white);
+      color: var(--red-orange);
+      border-color: var(--snow-white);
+      font-weight: 700;
+    }
+
+    .btn-pill-cta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--snow-white);
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 0.5rem 1.55rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill-cta:hover {
+      background: var(--acid-yellow);
+      border-color: var(--acid-yellow);
+      color: #111111;
+      transform: translateY(-1px);
+    }
+
+    /* Floating Frosted Snowy-Glow Cards Overlapping Hero Text */
+    .frosted-float-card {
+      border-radius: 26px;
+      background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 72, 36, 0.72) 55%, rgba(255, 255, 255, 0.48) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 50px rgba(120, 12, 0, 0.35),
+        inset 0 0 28px rgba(255, 255, 255, 0.45);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      cursor: pointer;
+    }
+
+    .card-tilt-right {
+      transform: rotate(8deg);
+    }
+
+    .card-tilt-left {
+      transform: rotate(-7deg);
+    }
+
+    .frosted-float-card:hover {
+      transform: rotate(0deg) scale(1.05) translateY(-6px);
+      box-shadow:
+        0 26px 60px rgba(90, 8, 0, 0.45),
+        inset 0 0 36px rgba(255, 255, 255, 0.65);
+      z-index: 30;
+    }
+
+    /* Frosted Glass Panel for Composer Below */
+    .glass-dispatch-panel {
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(130, 15, 0, 0.25);
+    }
+
+    /* Spinning Circular Yellow Sticker */
+    @keyframes stickerSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .sticker-spin {
+      animation: stickerSpin 18s linear infinite;
+    }
+
+    /* Single-Line Footer Tool Links */
+    .tool-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s ease, transform 0.18s ease;
+      padding: 0.2rem 0.25rem;
+    }
+
+    .tool-brand-link:hover {
+      color: var(--acid-yellow);
+      transform: translateY(-2px);
+    }
+  </style>
 </head>
+<body class="selection:bg-[#D9FF00] selection:text-[#111111]">
 
-<body>
+  <div class="red-grid-backdrop"></div>
 
-  <header class="site-header">
-
-    <a
-      href="index.html"
-      class="brand"
-      aria-label="Adhish Bhandari home"
-    >
-      AB.
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR (PILL STYLE)
+       ========================================================================= -->
+  <header class="relative z-30 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pt-5 pb-3.5 flex items-center justify-between gap-4 bg-[#F72200]/80 backdrop-blur-md sticky top-0 border-b border-white/15">
+    <a href="https://adhish-bh.github.io/portfolio/index.html" class="group flex flex-col items-start focus:outline-none">
+      <div class="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-none text-white group-hover:text-[#D9FF00] transition-colors">
+        adhish-bh
+      </div>
+      <span class="text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.22em] uppercase text-white/80 mt-1">
+        COMPUTING WITH AI STUDENT | ISLINGTON COLLEGE
+      </span>
     </a>
 
-    <nav class="nav" aria-label="Main navigation">
-
-      <a href="about.html">
-        About
-      </a>
-
-      <a href="skills.html">
-        Skills
-      </a>
-
-      <a href="projects.html">
-        Projects
-      </a>
-
-      <a
-        href="contact.html"
-        class="active"
-        aria-current="page"
-      >
-        Contact
-      </a>
-
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2.5 lg:gap-3.5">
+      <a href="https://adhish-bh.github.io/portfolio/about.html" class="nav-pill">About</a>
+      <a href="https://adhish-bh.github.io/portfolio/skills.html" class="nav-pill">Skills</a>
+      <a href="https://adhish-bh.github.io/portfolio/projects.html" class="nav-pill">Projects</a>
+      <a href="https://adhish-bh.github.io/portfolio/contact.html" class="nav-pill active">Contact</a>
     </nav>
 
+    <div class="flex items-center">
+      <a href="#dispatch-section" class="btn-pill-cta">
+        Get In Touch
+      </a>
+    </div>
   </header>
 
-  <main>
+  <!-- =========================================================================
+       2. HERO POSTER STAGE (GIANT WHITE TEXT + FLOATING CARDS + YELLOW DOODLES)
+       ========================================================================= -->
+  <main class="relative z-20 flex-1 w-full px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-14 space-y-16">
 
-    <section class="section canvas-section">
+    <section class="relative min-h-[430px] sm:min-h-[500px] flex items-center justify-center py-6">
+      <div class="relative w-full max-w-5xl mx-auto text-center select-none">
 
-      <div class="canvas-paper">
+        <!-- Hand-drawn Neon Yellow # Doodle (Top Left) -->
+        <svg viewBox="0 0 110 110" class="w-16 h-16 sm:w-24 sm:h-24 absolute -top-6 left-2 sm:left-12 z-20 pointer-events-none" fill="none">
+          <path d="M38 14 L26 94 M72 16 L60 96 M14 42 L94 36 M12 72 L92 66" stroke="#D9FF00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
 
-        <div class="canvas-label">
-          04 / Contact
+        <!-- Hand-drawn Neon Yellow Curved Arrow (Top Right) -->
+        <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-28 sm:h-28 absolute -top-2 right-2 sm:right-14 z-20 pointer-events-none" fill="none">
+          <path d="M22 30 C64 8, 102 32, 82 78 C72 98, 56 102, 48 100" stroke="#D9FF00" stroke-width="8" stroke-linecap="round" />
+          <path d="M44 78 L44 102 L68 98" stroke="#D9FF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Hand-drawn Neon Yellow Curved Arrow (Bottom Left) -->
+        <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-28 sm:h-28 absolute -bottom-8 left-4 sm:left-16 z-20 pointer-events-none" fill="none">
+          <path d="M26 98 C16 58, 36 22, 54 32 C68 40, 44 80, 62 84 C76 87, 94 74, 102 68" stroke="#D9FF00" stroke-width="8" stroke-linecap="round" />
+          <path d="M84 56 L104 68 L90 88" stroke="#D9FF00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <!-- MASSIVE SNOWY WHITE STACKED DISPLAY TEXT -->
+        <h1 class="font-poster text-[3.5rem] sm:text-[6.2rem] md:text-[7.8rem] lg:text-[9.2rem] text-white tracking-tight relative z-10">
+          LET&rsquo;S<br />
+          CONNECT<br />
+          &amp; BUILD
+        </h1>
+
+        <!-- FLOATING FROSTED CARD 1 (TOP RIGHT OVERLAP — EMAIL) -->
+        <div onclick="copyText('adhishbhandari2006@gmail.com', 'email-copy-hint')" class="frosted-float-card card-tilt-right w-44 sm:w-56 p-4 sm:p-5 absolute top-8 sm:top-12 right-4 sm:right-24 z-20 text-center">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white text-[#F72200] flex items-center justify-center font-poster text-2xl sm:text-3xl shadow-md">
+            @
+          </div>
+          <div class="mt-3 font-bold text-xs sm:text-sm text-white truncate">
+            adhishbhandari2006
+          </div>
+          <div id="email-copy-hint" class="mt-0.5 text-[10px] sm:text-[11px] font-medium text-white/90">
+            @gmail.com · Tap to copy
+          </div>
         </div>
 
-        <h2>
-          Let’s build something worth opening twice.
-        </h2>
+        <!-- FLOATING FROSTED CARD 2 (BOTTOM LEFT OVERLAP — PHONE / KTM) -->
+        <div onclick="copyText('9841423070', 'phone-copy-hint')" class="frosted-float-card card-tilt-left w-44 sm:w-56 p-4 sm:p-5 absolute -bottom-8 sm:-bottom-6 left-12 sm:left-32 z-20 text-center">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-[#D9FF00] text-[#111111] flex items-center justify-center font-poster text-xl sm:text-2xl shadow-md">
+            KTM
+          </div>
+          <div class="mt-3 font-bold text-xs sm:text-sm text-white">
+            +977 9841423070
+          </div>
+          <div id="phone-copy-hint" class="mt-0.5 text-[10px] sm:text-[11px] font-medium text-white/90">
+            Kathmandu · Tap to copy
+          </div>
+        </div>
 
-        <p>
-          Have a project, collaboration, opportunity, or useful idea
-          in mind? Reach out through any of the links below. I’m always
-          interested in thoughtful software, practical problems, and
-          conversations that lead somewhere interesting.
-        </p>
+        <!-- CIRCULAR SPINNING ACID-YELLOW STICKER (BOTTOM RIGHT) -->
+        <a href="#dispatch-section" aria-label="Jump to message form" class="group absolute -bottom-10 right-2 sm:right-6 z-30 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center rounded-full bg-[#D9FF00] shadow-xl hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 120" class="w-full h-full sticker-spin">
+            <defs>
+              <path id="circlePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+            </defs>
+            <text fill="#111111" font-family="Space Grotesk, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.6">
+              <textPath href="#circlePath">DROP A MESSAGE • LET'S BUILD • </textPath>
+            </text>
+          </svg>
+          <!-- Center Black Hand-drawn Arrow -->
+          <svg viewBox="0 0 40 40" class="w-8 h-8 absolute pointer-events-none" fill="none">
+            <path d="M8 26 C12 16, 18 14, 22 22 C24 26, 28 22, 32 14" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+            <path d="M24 14 L32 13 L31 22" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
 
-        <p class="contact-kicker">
-          Best place to start: email or LinkedIn.
-        </p>
+      </div>
+    </section>
 
-        <div class="contact-details">
+    <!-- =========================================================================
+         3. FROSTED GLASS CONTACT COMPOSER & DIRECT LINKS
+         ========================================================================= -->
+    <section id="dispatch-section" class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 pt-4">
 
-          <div class="contact-detail">
+      <!-- Left: Direct Channels -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="glass-dispatch-panel p-6 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#D9FF00] text-[#111111] font-mono-clean text-[10px] font-bold uppercase tracking-widest">
+            DIRECT CHANNELS
+          </span>
+          <h2 class="font-poster text-3xl text-white">REACH OUT</h2>
+          <p class="text-sm text-white/90 leading-relaxed">
+            Open for <strong>AI/ML, Data Engineering, and Software Development</strong> internships, freelance builds, and collaborations.
+          </p>
 
-            <span>
-              Email
-            </span>
+          <div class="space-y-3 pt-2 text-sm">
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-between gap-2">
+              <div class="truncate">
+                <div class="text-[10px] uppercase tracking-wider text-[#D9FF00] font-bold">Email</div>
+                <a href="mailto:adhishbhandari2006@gmail.com" class="font-semibold text-white hover:underline truncate block">adhishbhandari2006@gmail.com</a>
+              </div>
+              <button type="button" onclick="copyBtn('adhishbhandari2006@gmail.com', this)" class="px-3 py-1.5 rounded-full bg-white text-[#F72200] text-xs font-bold cursor-pointer hover:bg-[#D9FF00] hover:text-[#111111] transition-colors shrink-0">
+                Copy
+              </button>
+            </div>
 
-            <strong>
-              adhishbhandari2006@gmail.com
-            </strong>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-[#D9FF00] font-bold">Phone / WhatsApp</div>
+                <a href="tel:+9779841423070" class="font-semibold text-white hover:underline">+977 9841423070</a>
+              </div>
+              <button type="button" onclick="copyBtn('9841423070', this)" class="px-3 py-1.5 rounded-full bg-white text-[#F72200] text-xs font-bold cursor-pointer hover:bg-[#D9FF00] hover:text-[#111111] transition-colors shrink-0">
+                Copy
+              </button>
+            </div>
 
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/25">
+              <div class="text-[10px] uppercase tracking-wider text-[#D9FF00] font-bold">Location</div>
+              <div class="font-semibold text-white">Prayag Marg, Baneshwor, Kathmandu</div>
+            </div>
           </div>
 
-          <div class="contact-detail">
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <a href="https://github.com/adhish-bh" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-full bg-white text-[#F72200] font-bold text-xs uppercase tracking-wider text-center hover:bg-[#D9FF00] hover:text-[#111111] transition-colors">
+              GitHub ↗
+            </a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Adhish%20Bhandari" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-full border border-white/70 text-white font-bold text-xs uppercase tracking-wider text-center hover:bg-white hover:text-[#F72200] transition-colors">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </div>
 
-            <span>
-              GitHub
-            </span>
+      <!-- Right: Frosted Message Form -->
+      <div class="lg:col-span-7 glass-dispatch-panel p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-poster text-3xl text-white">SEND A MESSAGE</h2>
+          <span class="px-3 py-1 rounded-full bg-white/20 text-white font-mono-clean text-[10px] font-bold uppercase">
+            INSTANT DISPATCH
+          </span>
+        </div>
 
-            <strong>
-              @adhish-bh
-            </strong>
+        <div class="flex flex-wrap gap-2" id="topic-pills">
+          <button type="button" onclick="selectTopic(this, 'Internship / Role')" class="topic-btn px-4 py-1.5 rounded-full bg-[#D9FF00] text-[#111111] text-xs font-bold cursor-pointer">
+            Internship / Role
+          </button>
+          <button type="button" onclick="selectTopic(this, 'AI / ML & Data')" class="topic-btn px-4 py-1.5 rounded-full bg-white/15 border border-white/40 text-white text-xs font-semibold hover:bg-white hover:text-[#F72200] cursor-pointer">
+            AI / ML &amp; Data
+          </button>
+          <button type="button" onclick="selectTopic(this, 'Web / API Build')" class="topic-btn px-4 py-1.5 rounded-full bg-white/15 border border-white/40 text-white text-xs font-semibold hover:bg-white hover:text-[#F72200] cursor-pointer">
+            Web / API Build
+          </button>
+          <button type="button" onclick="selectTopic(this, 'General Hello')" class="topic-btn px-4 py-1.5 rounded-full bg-white/15 border border-white/40 text-white text-xs font-semibold hover:bg-white hover:text-[#F72200] cursor-pointer">
+            General Hello
+          </button>
+        </div>
 
+        <form id="contact-form" onsubmit="handleDispatch(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input
+              id="sender-name"
+              type="text"
+              required
+              placeholder="Your Name"
+              class="w-full px-4 py-3 rounded-2xl bg-white/15 border border-white/40 text-white placeholder:text-white/65 focus:bg-white/25 focus:outline-none text-sm"
+            />
+            <input
+              id="sender-email"
+              type="email"
+              required
+              placeholder="Your Email"
+              class="w-full px-4 py-3 rounded-2xl bg-white/15 border border-white/40 text-white placeholder:text-white/65 focus:bg-white/25 focus:outline-none text-sm"
+            />
           </div>
 
-        </div>
+          <textarea
+            id="sender-message"
+            rows="4"
+            required
+            placeholder="Tell me about the project, role, or idea..."
+            class="w-full px-4 py-3 rounded-2xl bg-white/15 border border-white/40 text-white placeholder:text-white/65 focus:bg-white/25 focus:outline-none text-sm resize-y"
+          ></textarea>
 
-        <div class="contact-links">
-
-          <a href="mailto:adhishbhandari2006@gmail.com">
-            Email
-          </a>
-
-          <a
-            href="https://github.com/adhish-bh"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/bhandariadhish20060722/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-
-          <a
-            href="https://instagram.com/actual.adhish"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Instagram
-          </a>
-
-        </div>
-
-        <div class="canvas-doodle one"></div>
-        <div class="canvas-doodle two"></div>
-        <div class="canvas-doodle three"></div>
-
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-3">
+              <button type="submit" class="px-6 py-3 rounded-full bg-[#D9FF00] text-[#111111] font-bold text-xs uppercase tracking-wider cursor-pointer hover:bg-white transition-colors">
+                Send via Email ↗
+              </button>
+              <button type="button" onclick="copyFormattedMessage()" class="px-5 py-3 rounded-full border border-white/75 text-white font-bold text-xs uppercase tracking-wider cursor-pointer hover:bg-white hover:text-[#F72200] transition-colors">
+                Copy Message
+              </button>
+            </div>
+            <span id="form-feedback" class="text-xs font-bold text-[#D9FF00]"></span>
+          </div>
+        </form>
       </div>
 
     </section>
 
   </main>
 
-  <footer>
-    <p>
-      © 2026 Adhish Bhandari. Built with HTML and CSS.
-    </p>
+  <!-- =========================================================================
+       4. BOTTOM INDUSTRY TOOLS & ECOSYSTEM (SINGLE LINE) + TRADEMARK
+       ========================================================================= -->
+  <footer class="relative z-20 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pb-5 pt-4 bg-[#F72200]/90 border-t border-white/20">
+    <div class="w-full flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="w-5 h-[2px] bg-[#D9FF00]"></span>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 lg:gap-6 shrink-0">
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Databricks</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Docker</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://github.com/adhish-bh" target="_blank" rel="noopener noreferrer" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">GitHub</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PySpark</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PyTorch</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Figma</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PostgreSQL</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">MongoDB</span></a>
+        <span class="h-3.5 w-[1px] bg-white/30 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Snowflake</span></a>
+      </div>
+    </div>
+
+    <div class="w-full mt-3 pt-3 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-clean uppercase tracking-[0.18em] text-white/80">
+      <span>© 2026 Adhish Bhandari™ (adhish-bh). All rights reserved.</span>
+      <span>Made with <strong class="text-[#D9FF00] font-semibold">HTML, CSS &amp; JS</strong></span>
+    </div>
   </footer>
 
+  <script>
+    let selectedTopic = "Internship / Role";
+
+    function selectTopic(btn, topic) {
+      selectedTopic = topic;
+      document.querySelectorAll(".topic-btn").forEach(b => {
+        b.className = "topic-btn px-4 py-1.5 rounded-full bg-white/15 border border-white/40 text-white text-xs font-semibold hover:bg-white hover:text-[#F72200] cursor-pointer";
+      });
+      btn.className = "topic-btn px-4 py-1.5 rounded-full bg-[#D9FF00] text-[#111111] text-xs font-bold cursor-pointer";
+    }
+
+    function copyText(text, hintId) {
+      navigator.clipboard.writeText(text).then(() => {
+        const el = document.getElementById(hintId);
+        if (!el) return;
+        const prev = el.textContent;
+        el.textContent = "Copied to clipboard!";
+        setTimeout(() => { el.textContent = prev; }, 1600);
+      });
+    }
+
+    function copyBtn(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
+
+    function buildFormattedBody() {
+      const name = document.getElementById("sender-name").value.trim() || "Visitor";
+      const email = document.getElementById("sender-email").value.trim() || "Not provided";
+      const message = document.getElementById("sender-message").value.trim();
+      return `Topic: ${selectedTopic}\nFrom: ${name} (${email})\n\n${message}`;
+    }
+
+    function handleDispatch(event) {
+      event.preventDefault();
+      const name = document.getElementById("sender-name").value.trim();
+      const subject = encodeURIComponent(`[Portfolio] ${selectedTopic} — ${name}`);
+      const body = encodeURIComponent(buildFormattedBody());
+      const feedback = document.getElementById("form-feedback");
+      feedback.textContent = "Opening email client...";
+      window.location.href = `mailto:adhishbhandari2006@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function copyFormattedMessage() {
+      const msg = document.getElementById("sender-message").value.trim();
+      const feedback = document.getElementById("form-feedback");
+      if (!msg) {
+        feedback.textContent = "Write a message first!";
+        return;
+      }
+      navigator.clipboard.writeText(buildFormattedBody()).then(() => {
+        feedback.textContent = "Message copied!";
+        setTimeout(() => { feedback.textContent = ""; }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
