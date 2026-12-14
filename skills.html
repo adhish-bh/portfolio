@@ -3,235 +3,659 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Skills | Adhish Bhandari</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-  <meta
-    name="description"
-    content="Technical skills of Adhish Bhandari across frontend, Angular, Java, Python, databases, software engineering, data analysis, and IoT."
-  />
+  <style>
+    :root {
+      --hb-bg: #070B24;
+      --hb-pink: #FF1F8F;
+      --hb-pink-soft: #FF5CAD;
+      --hb-blue: #00D4FF;
+      --hb-cobalt: #2D5BFF;
+      --hb-text: #F5F8FF;
+    }
 
-  <meta property="og:title" content="Skills | Adhish Bhandari" />
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <meta
-    property="og:description"
-    content="Technical skills of Adhish Bhandari across frontend, Angular, Java, Python, databases, software engineering, data analysis, and IoT."
-  />
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--hb-bg);
+      color: var(--hb-text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
 
-  <meta property="og:type" content="website" />
+    .font-display {
+      font-family: 'Syne', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+      line-height: 0.92;
+    }
 
-  <link rel="stylesheet" href="style.css" />
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Hyper Bloom Chromatic Energy Field */
+    .hyper-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 31, 143, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(0, 212, 255, 0.3) 0%, transparent 46%),
+        radial-gradient(circle at 50% 82%, rgba(45, 91, 255, 0.34) 0%, transparent 52%);
+    }
+
+    /* Header Nav */
+    .nav-item-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 248, 255, 0.78);
+      text-decoration: none;
+      transition: color 0.16s ease, text-shadow 0.16s ease;
+    }
+
+    .nav-item-link:hover,
+    .nav-item-link.active {
+      color: var(--hb-blue);
+      text-shadow: 0 0 14px rgba(0, 212, 255, 0.65);
+    }
+
+    .btn-hyper-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1.5px solid var(--hb-pink);
+      border-radius: 10px;
+      padding: 0.58rem 1.45rem;
+      background: linear-gradient(125deg, rgba(255, 31, 143, 0.25), rgba(0, 212, 255, 0.18));
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-hyper-cta:hover {
+      background: linear-gradient(125deg, var(--hb-pink), var(--hb-cobalt));
+      border-color: var(--hb-blue);
+      box-shadow: 0 0 28px rgba(255, 31, 143, 0.55), 0 0 16px rgba(0, 212, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Kinetic Tilted Skill Cards (Dynamic Tilt + Bloom Snap on Hover) */
+    .kinetic-card {
+      position: relative;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(16, 24, 68, 0.88) 0%, rgba(7, 11, 36, 0.94) 100%);
+      border: 1.5px solid rgba(0, 212, 255, 0.28);
+      backdrop-filter: blur(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .kinetic-card.tilt-left {
+      transform: rotate(-1.1deg);
+    }
+
+    .kinetic-card.tilt-right {
+      transform: rotate(1.1deg);
+    }
+
+    .kinetic-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.01);
+      border-color: var(--hb-pink);
+      box-shadow:
+        0 14px 36px rgba(255, 31, 143, 0.26),
+        0 0 24px rgba(0, 212, 255, 0.22);
+      z-index: 10;
+    }
+
+    /* Interactive Skill Tags */
+    .skill-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(12, 18, 54, 0.9);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: #E8F4FF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .skill-chip:hover,
+    .skill-chip.active {
+      background: linear-gradient(120deg, var(--hb-pink), var(--hb-cobalt));
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(255, 31, 143, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Diagonal Kinetic Ticker Ribbon */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .kinetic-ribbon-wrap {
+      transform: rotate(-1.4deg) scale(1.02);
+      background: linear-gradient(90deg, var(--hb-pink), var(--hb-cobalt), var(--hb-blue), var(--hb-pink));
+      background-size: 200% 100%;
+      box-shadow: 0 0 28px rgba(255, 31, 143, 0.35);
+    }
+
+    .kinetic-ticker {
+      display: inline-block;
+      white-space: nowrap;
+      animation: tickerScroll 24s linear infinite;
+    }
+
+    /* Orbital Constellation Animation */
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .orbit-ring-slow {
+      transform-origin: 110px 110px;
+      animation: orbitSpin 36s linear infinite;
+    }
+
+    .orbit-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .orbit-node:hover {
+      filter: drop-shadow(0 0 10px #FF1F8F);
+    }
+
+    /* Single-Line Footer Links */
+    .tool-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: rgba(245, 248, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease, transform 0.2s ease;
+      padding: 0.2rem 0.25rem;
+    }
+
+    .tool-brand-link:hover {
+      color: var(--hb-blue);
+      transform: translateY(-2px);
+    }
+  </style>
 </head>
+<body class="selection:bg-[#FF1F8F] selection:text-white">
 
-<body>
+  <div class="hyper-field"></div>
 
-  <header class="site-header">
-
-    <a
-      href="index.html"
-      class="brand"
-      aria-label="Adhish Bhandari home"
-    >
-      AB.
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header class="relative z-30 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pt-5 pb-3.5 flex items-center justify-between gap-4 border-b border-white/10 bg-[#070B24]/80 backdrop-blur-md sticky top-0">
+    <a href="https://adhish-bh.github.io/portfolio/index.html" class="group flex flex-col items-start focus:outline-none">
+      <div class="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-none text-white group-hover:text-[#00D4FF] transition-colors">
+        adhish-bh
+      </div>
+      <span class="text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#FF5CAD] mt-1">
+        COMPUTING WITH AI STUDENT | ISLINGTON COLLEGE
+      </span>
     </a>
 
-    <nav class="nav" aria-label="Main navigation">
-
-      <a href="about.html">
-        About
-      </a>
-
-      <a
-        href="skills.html"
-        class="active"
-        aria-current="page"
-      >
-        Skills
-      </a>
-
-      <a href="projects.html">
-        Projects
-      </a>
-
-      <a href="contact.html">
-        Contact
-      </a>
-
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 lg:gap-12">
+      <a href="https://adhish-bh.github.io/portfolio/about.html" class="nav-item-link">About</a>
+      <a href="https://adhish-bh.github.io/portfolio/skills.html" class="nav-item-link active">Skills</a>
+      <a href="https://adhish-bh.github.io/portfolio/projects.html" class="nav-item-link">Projects</a>
+      <a href="https://adhish-bh.github.io/portfolio/contact.html" class="nav-item-link">Contact</a>
     </nav>
 
+    <div class="flex items-center">
+      <a href="https://adhish-bh.github.io/portfolio/contact.html" class="btn-hyper-cta">
+        <span>Get In Touch</span>
+      </a>
+    </div>
   </header>
 
-  <main>
+  <!-- =========================================================================
+       2. MAIN KINETIC HYPER BLOOM SKILLS STAGE
+       ========================================================================= -->
+  <main class="relative z-20 flex-1 w-full px-6 sm:px-10 lg:px-14 xl:px-20 py-9 lg:py-11 space-y-10">
 
-    <section class="section retro-section">
+    <!-- HERO: LEFT KINETIC TYPE + RIGHT ORBITAL CONSTELLATION & LIVE INSPECTOR -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-      <div class="retro-screen">
-
-        <div class="retro-topbar">
-
-          <span></span>
-          <span></span>
-          <span></span>
-
-          <p>
-            skills.exe
-          </p>
-
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#FF1F8F]/25 to-[#00D4FF]/25 border border-[#FF1F8F]/50 font-mono-tech text-[11px] font-extrabold uppercase tracking-[0.2em] text-white">
+          <span class="w-2 h-2 rounded-full bg-[#00D4FF] animate-pulse"></span>
         </div>
 
-        <div class="retro-heading">
+        <h1 class="font-display text-5xl sm:text-6xl xl:text-[4.8rem] text-white">
+          SKILLS <br />
+        </h1>
 
-          <p>
-            02 / SYSTEM SKILLS LOADED
-          </p>
+        <p class="text-sm sm:text-base text-[#F5F8FF]/80 leading-relaxed max-w-2xl">
+          An interactive map of my engineering stack—spanning <strong class="text-[#00D4FF]">Databricks &amp; Snowflake pipelines</strong>, <strong class="text-[#FF5CAD]">XGBoost/LightGBM ML workflows</strong>, and <strong class="text-[#00D4FF]">FastAPI &amp; Angular systems</strong>.
+        </p>
 
-          <h2>
-            Skills
-          </h2>
-
-        </div>
-
-        <div class="skill-grid">
-
-          <div class="skill-item">
-
-            <h3>
-              Frontend
-            </h3>
-
-            <p>
-              HTML, CSS, JavaScript, responsive layouts, forms,
-              navigation, component-based interfaces, product sections,
-              dashboards, and practical UI design.
-            </p>
-
+        <!-- Search & Filter Bar -->
+        <div class="pt-1 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
+            <input
+              id="skill-search-input"
+              type="text"
+              placeholder="Filter stack (e.g. Snowflake, FastAPI, SHAP)..."
+              oninput="handleSearch(this.value)"
+              class="flex-1 bg-[#0C1236]/90 border border-[#00D4FF]/40 focus:border-[#FF1F8F] focus:outline-none rounded-lg px-4 py-2.5 font-mono-tech text-xs font-semibold text-white placeholder:text-white/45"
+            />
+            <button type="button" onclick="resetFilters()" class="px-4 py-2.5 rounded-lg bg-[#0C1236] border border-[#FF1F8F]/50 hover:bg-[#FF1F8F] text-white font-mono-tech text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors">
+              Reset
+            </button>
           </div>
 
-          <div class="skill-item">
-
-            <h3>
-              Angular
-            </h3>
-
-            <p>
-              Angular components, TypeScript, routing, reusable
-              interfaces, form handling, CRUD workflows, popup forms,
-              services, and local browser storage.
-            </p>
-
-          </div>
-
-          <div class="skill-item">
-
-            <h3>
-              Programming
-            </h3>
-
-            <p>
-              Java, Python, object-oriented programming, logic building,
-              file handling, validation, calculations, debugging, and
-              problem solving.
-            </p>
-
-          </div>
-
-          <div class="skill-item">
-
-            <h3>
-              Backend & Database
-            </h3>
-
-            <p>
-              JSP, JDBC, MySQL, PostgreSQL fundamentals, XAMPP,
-              relational databases, database connectivity, and
-              management-system development.
-            </p>
-
-          </div>
-
-          <div class="skill-item">
-
-            <h3>
-              Software Engineering
-            </h3>
-
-            <p>
-              Agile framework, SDLC, SRS documentation, UML diagrams,
-              WBS, Gantt charts, project planning, requirement analysis,
-              and system design fundamentals.
-            </p>
-
-          </div>
-
-          <div class="skill-item">
-
-            <h3>
-              Data Analysis
-            </h3>
-
-            <p>
-              Pandas, NumPy, Seaborn, Matplotlib, data cleaning,
-              exploratory analysis, visualization, statistics, and
-              introductory hypothesis testing.
-            </p>
-
-          </div>
-
-          <div class="skill-item">
-
-            <h3>
-              IoT & Robotics
-            </h3>
-
-            <p>
-              ESP32, Arduino, ultrasonic sensors, soil moisture sensors,
-              LCD screens, jumper wires, breadboards, and simple
-              hardware prototypes.
-            </p>
-
-          </div>
-
-          <div class="skill-item">
-
-            <h3>
+          <div class="flex flex-wrap gap-2" id="domain-filter-bar">
+            <button type="button" onclick="filterDomain('all')" data-domain="all" class="domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#FF1F8F] to-[#2D5BFF] text-white cursor-pointer">
+              All (6)
+            </button>
+            <button type="button" onclick="filterDomain('languages')" data-domain="languages" class="domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[#0C1236]/90 border border-[#00D4FF]/35 text-[#F5F8FF] hover:border-[#FF1F8F] cursor-pointer">
+              Languages
+            </button>
+            <button type="button" onclick="filterDomain('data-ml')" data-domain="data-ml" class="domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[#0C1236]/90 border border-[#00D4FF]/35 text-[#F5F8FF] hover:border-[#FF1F8F] cursor-pointer">
+              Data &amp; AI/ML
+            </button>
+            <button type="button" onclick="filterDomain('web-backend')" data-domain="web-backend" class="domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[#0C1236]/90 border border-[#00D4FF]/35 text-[#F5F8FF] hover:border-[#FF1F8F] cursor-pointer">
+              Web &amp; Backend
+            </button>
+            <button type="button" onclick="filterDomain('tools')" data-domain="tools" class="domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[#0C1236]/90 border border-[#00D4FF]/35 text-[#F5F8FF] hover:border-[#FF1F8F] cursor-pointer">
               Tools
-            </h3>
-
-            <p>
-              VS Code, Git, GitHub, MySQL, XAMPP, browser developer
-              tools, terminal workflows, GitHub Pages, documentation,
-              and project presentation.
-            </p>
-
+            </button>
+            <button type="button" onclick="filterDomain('soft-certs')" data-domain="soft-certs" class="domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[#0C1236]/90 border border-[#00D4FF]/35 text-[#F5F8FF] hover:border-[#FF1F8F] cursor-pointer">
+              Soft &amp; Certs
+            </button>
           </div>
+        </div>
+      </div>
 
-          <div class="skill-item">
-
-            <h3>
-              Currently Exploring
-            </h3>
-
-            <p>
-              Automation, machine learning fundamentals, APIs,
-              Supabase, PostgreSQL, full-stack development, and
-              stronger software architecture.
-            </p>
-
-          </div>
-
+      <!-- Right Column: Tilted Interactive Orbital Constellation + Live Readout -->
+      <div class="lg:col-span-5 kinetic-card tilt-right p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <span class="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#00D4FF]">
+            ORBITAL STACK INSPECTOR
+          </span>
+          <span id="inspector-badge" class="font-mono-tech text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#FF1F8F]/25 border border-[#FF1F8F]/60 text-[#FF5CAD]">
+            01 // LANGUAGES
+          </span>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <!-- Balanced Orbital Constellation SVG -->
+          <div class="sm:col-span-5 flex justify-center">
+            <svg viewBox="0 0 220 220" class="w-44 h-44 overflow-visible" aria-label="Interactive Skill Constellation">
+              <defs>
+                <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF1F8F" />
+                  <stop offset="100%" stop-color="#00D4FF" />
+                </linearGradient>
+              </defs>
+
+              <!-- Tilted Elliptical Orbits -->
+              <g class="orbit-ring-slow">
+                <ellipse cx="110" cy="110" rx="88" ry="42" transform="rotate(-24 110 110)" fill="none" stroke="url(#orbitGrad)" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.7" />
+                <ellipse cx="110" cy="110" rx="88" ry="42" transform="rotate(36 110 110)" fill="none" stroke="#00D4FF" stroke-width="1.2" opacity="0.45" />
+              </g>
+
+              <!-- Core Pulse -->
+              <circle cx="110" cy="110" r="22" fill="url(#orbitGrad)" opacity="0.22" />
+              <circle cx="110" cy="110" r="14" fill="#070B24" stroke="url(#orbitGrad)" stroke-width="2" />
+              <text x="110" y="113" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="8.5" font-weight="800">STACK</text>
+
+              <!-- Interactive Domain Nodes -->
+              <g class="orbit-node" onclick="selectDomainNode('languages')">
+                <circle cx="110" cy="24" r="9" fill="#00D4FF" />
+                <text x="110" y="10" text-anchor="middle" fill="#00D4FF" font-family="JetBrains Mono" font-size="8" font-weight="700">LANG</text>
+              </g>
+              <g class="orbit-node" onclick="selectDomainNode('data-ml')">
+                <circle cx="188" cy="68" r="9" fill="#FF1F8F" />
+                <text x="198" y="64" text-anchor="start" fill="#FF5CAD" font-family="JetBrains Mono" font-size="8" font-weight="700">AI/ML</text>
+              </g>
+              <g class="orbit-node" onclick="selectDomainNode('web-backend')">
+                <circle cx="184" cy="156" r="9" fill="#00D4FF" />
+                <text x="196" y="160" text-anchor="start" fill="#00D4FF" font-family="JetBrains Mono" font-size="8" font-weight="700">API</text>
+              </g>
+              <g class="orbit-node" onclick="selectDomainNode('tools')">
+                <circle cx="110" cy="196" r="9" fill="#FF1F8F" />
+                <text x="110" y="214" text-anchor="middle" fill="#FF5CAD" font-family="JetBrains Mono" font-size="8" font-weight="700">TOOLS</text>
+              </g>
+              <g class="orbit-node" onclick="selectDomainNode('soft-certs')">
+                <circle cx="34" cy="152" r="9" fill="#00D4FF" />
+                <text x="22" y="156" text-anchor="end" fill="#00D4FF" font-family="JetBrains Mono" font-size="8" font-weight="700">CERTS</text>
+              </g>
+              <g class="orbit-node" onclick="selectDomainNode('soft-certs')">
+                <circle cx="34" cy="68" r="9" fill="#FF1F8F" />
+                <text x="22" y="64" text-anchor="end" fill="#FF5CAD" font-family="JetBrains Mono" font-size="8" font-weight="700">SOFT</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Active Skill Readout -->
+          <div class="sm:col-span-7 space-y-2">
+            <div id="inspector-title" class="font-display text-2xl text-white">Python</div>
+            <div id="inspector-sub" class="font-mono-tech text-[10.5px] uppercase tracking-wider text-[#00D4FF]">
+              CORE PROGRAMMING // VERIFIED NODE
+            </div>
+            <p id="inspector-body" class="text-xs sm:text-[13px] text-[#F5F8FF]/80 leading-relaxed">
+              Primary language for Databricks/Snowflake ELT pipelines, Scikit-learn/XGBoost ML models, FastAPI services, and Tkinter desktop apps.
+            </p>
+          </div>
+        </div>
       </div>
 
     </section>
 
+    <!-- DIAGONAL KINETIC MARQUEE RIBBON -->
+    <div class="w-full py-2 overflow-hidden kinetic-ribbon-wrap rounded-md">
+      <div class="kinetic-ticker font-mono-tech text-xs font-extrabold uppercase tracking-[0.22em] text-white">
+        ✦ PYTHON ✦ SNOWFLAKE ✦ DATABRICKS ✦ HUGGING FACE ✦ FASTAPI ✦ XGBOOST ✦ LIGHTGBM ✦ SHAP ✦ ANGULAR ✦ DOCKER ✦ TYPESCRIPT ✦ SQL ✦ PYTHON ✦ SNOWFLAKE ✦ DATABRICKS ✦ HUGGING FACE ✦ FASTAPI ✦
+      </div>
+    </div>
+
+    <!-- STAGGERED KINETIC SKILL CARDS -->
+    <section id="skills-matrix" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pt-2"></section>
+
   </main>
 
-  <footer>
-    <p>
-      © 2026 Adhish Bhandari. Built with HTML and CSS.
-    </p>
+  <!-- =========================================================================
+       3. BOTTOM INDUSTRY TOOLS & ECOSYSTEM (SINGLE LINE) + TRADEMARK
+       ========================================================================= -->
+  <footer class="relative z-20 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pb-5 pt-4 bg-[#070B24]/90 backdrop-blur-md">
+    <div class="w-full border-t border-[#FF1F8F]/25 pt-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="w-5 h-[2px] bg-[#FF1F8F]"></span>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 lg:gap-6 shrink-0">
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Databricks</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Docker</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://github.com/adhish-bh" target="_blank" rel="noopener noreferrer" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">GitHub</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PySpark</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PyTorch</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Figma</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PostgreSQL</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">MongoDB</span></a>
+        <span class="h-3.5 w-[1px] bg-[#FF1F8F]/35 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Snowflake</span></a>
+      </div>
+    </div>
+
+    <div class="w-full mt-3 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-tech uppercase tracking-[0.2em] text-white/55">
+      <span>© 2026 Adhish Bhandari™ (adhish-bh). All rights reserved.</span>
+      <span>Made with <strong class="text-[#00D4FF] font-semibold">HTML, CSS &amp; JS</strong></span>
+    </div>
   </footer>
 
+  <script>
+    const SKILL_MODULES = [
+      {
+        id: "languages",
+        group: "languages",
+        index: "01 // LANGUAGES",
+        title: "Core Programming",
+        accent: "blue",
+        tilt: "tilt-left",
+        summary: "Multi-paradigm engineering across data pipelines, ML modeling, backend APIs, and modern web UI.",
+        items: [
+          { name: "Python", detail: "Primary language for Databricks/Snowflake ELT pipelines, Scikit-learn/XGBoost ML models, FastAPI services, and Tkinter desktop apps." },
+          { name: "Java", detail: "Object-oriented desktop and web architecture using Swing/AWT, JSP, and JDBC database connectivity." },
+          { name: "SQL", detail: "Idempotent merge queries, analytics table modeling, and relational schemas across Snowflake and MySQL." },
+          { name: "TypeScript", detail: "Strongly typed frontend state and component architecture in Angular applications like ApplyFlow." },
+          { name: "JavaScript", detail: "Interactive DOM engineering, client-side filtering, and dynamic UI state." },
+          { name: "HTML", detail: "Semantic, accessible multi-page document structures." },
+          { name: "CSS", detail: "Responsive grid layouts, custom properties, kinetic transforms, and high-contrast theming." }
+        ]
+      },
+      {
+        id: "data-ml",
+        group: "data-ml",
+        index: "02 // DATA & AI / ML",
+        title: "Pipelines & Intelligence",
+        accent: "pink",
+        tilt: "tilt-right",
+        summary: "Cloud data warehousing, feature engineering, gradient boosting, and explainable model inference.",
+        items: [
+          { name: "Snowflake", detail: "Target cloud data warehouse for automated hourly weather ingestion and daily analytics tables." },
+          { name: "Databricks", detail: "Orchestrated ELT transformations and lakehouse merge workflows in snowflake-databricks-elt." },
+          { name: "Pandas", detail: "Data cleaning, feature transformation, and exploratory analysis across sports and sales datasets." },
+          { name: "NumPy", detail: "Vectorized numerical computation and array processing for ML pipelines." },
+          { name: "Scikit-learn", detail: "Preprocessing, cross-validation, and baseline modeling in epl-injury-ml." },
+          { name: "Hugging Face", detail: "Transformer model loading and single/batch inference serving via hf-inference-api." },
+          { name: "XGBoost", detail: "Gradient-boosted decision trees for predicting English Premier League player injury risk." },
+          { name: "LightGBM", detail: "High-speed tabular boosting benchmarks alongside XGBoost." },
+          { name: "SHAP", detail: "Model explainability and visual feature-importance attribution for injury risk factors." },
+          { name: "Streamlit", detail: "Interactive ML dashboards for exploring predictions and SHAP risk breakdowns." }
+        ]
+      },
+      {
+        id: "web-backend",
+        group: "web-backend",
+        index: "03 // WEB & BACKEND",
+        title: "APIs & Containers",
+        accent: "blue",
+        tilt: "tilt-left",
+        summary: "Production-minded REST services, containerized inference, frontend frameworks, and relational databases.",
+        items: [
+          { name: "FastAPI", detail: "Async Python API endpoints with Pydantic validation, health checks, and latency telemetry." },
+          { name: "Angular", detail: "Component-driven dashboard architecture powering the ApplyFlow internship tracker." },
+          { name: "REST APIs", detail: "External API ingestion (Open-Meteo) and structured JSON service design." },
+          { name: "JDBC", detail: "Java-to-MySQL database connectivity in FitCore Gym Management System." },
+          { name: "Docker", detail: "Reproducible container builds for deploying hf-inference-api." },
+          { name: "MySQL", detail: "Relational schema design, CRUD persistence, and XAMPP local database hosting." }
+        ]
+      },
+      {
+        id: "tools",
+        group: "tools",
+        index: "04 // TOOLS & PRACTICES",
+        title: "Engineering Workflow",
+        accent: "pink",
+        tilt: "tilt-right",
+        summary: "Version control, object-oriented system design, prototyping, and structured software delivery.",
+        items: [
+          { name: "Git", detail: "Branching, clean commit history, and collaborative version control." },
+          { name: "GitHub", detail: "Open-source project hosting, repository documentation, and GitHub Pages deployment." },
+          { name: "VS Code", detail: "Primary IDE configured for Python, TypeScript, and containerized workflows." },
+          { name: "OOP", detail: "Encapsulation, inheritance, and modular class design in Java and Python." },
+          { name: "Agile", detail: "Iterative sprint-based delivery and rapid prototyping." },
+          { name: "SDLC", detail: "Full lifecycle planning from requirements and UML modeling to testing." },
+          { name: "UML", detail: "System architecture, class, and sequence diagramming." },
+          { name: "Figma", detail: "UI wireframing, layout systems, and visual component prototyping." }
+        ]
+      },
+      {
+        id: "soft-skills",
+        group: "soft-certs",
+        index: "05 // SOFT SKILLS",
+        title: "Execution & Leadership",
+        accent: "blue",
+        tilt: "tilt-left",
+        summary: "Cross-functional collaboration, team leadership on hardware/web builds, and clear technical communication.",
+        items: [
+          { name: "Communication", detail: "Translating technical ML and pipeline architectures into clear documentation." },
+          { name: "Teamwork", detail: "Collaborating across multi-member web and IoT engineering builds." },
+          { name: "Time Management", detail: "Balancing academic modules with shipped personal engineering projects." },
+          { name: "Problem Solving", detail: "Debugging data merges, API validation, and hardware/software integration." },
+          { name: "Adaptability", detail: "Switching fluidly between Python ML, Angular TypeScript, and Java systems." },
+          { name: "Presentation Skills", detail: "Demonstrating live systems and analytical findings clearly." }
+        ]
+      },
+      {
+        id: "certificates",
+        group: "soft-certs",
+        index: "06 // CERTIFICATES",
+        title: "Verified Credentials",
+        accent: "pink",
+        tilt: "tilt-right",
+        summary: "Completed certifications validating applied AI, machine learning, SQL, and developer tooling.",
+        items: [
+          { name: "AI Agent", detail: "Verified credential covering autonomous agent workflows and applied LLM tooling." },
+          { name: "Github", detail: "Verified credential covering repository workflows, collaboration, and version control." },
+          { name: "Machine Learning", detail: "Verified credential covering supervised learning, evaluation, and model workflows." },
+          { name: "SQL", detail: "Verified credential covering relational querying, joins, and analytical aggregations." },
+          { name: "Workspace AI", detail: "Verified credential covering AI-assisted productivity and workflow automation." }
+        ]
+      }
+    ];
+
+    let activeDomain = "all";
+    let searchQuery = "";
+    let selectedSkillName = "Python";
+
+    function renderMatrix() {
+      const container = document.getElementById("skills-matrix");
+      if (!container) return;
+
+      const q = searchQuery.trim().toLowerCase();
+
+      const visibleModules = SKILL_MODULES.filter(mod => {
+        const domainMatch = activeDomain === "all" || mod.group === activeDomain;
+        if (!domainMatch) return false;
+        if (!q) return true;
+        return (
+          mod.title.toLowerCase().includes(q) ||
+          mod.items.some(item => item.name.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q))
+        );
+      });
+
+      if (visibleModules.length === 0) {
+        container.innerHTML = `
+          <div class="lg:col-span-3 kinetic-card p-8 text-center">
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-[#FF5CAD]">NO MATCHING NODES FOUND</div>
+            <p class="mt-2 text-sm text-white/70">Try clearing the search query or switching back to All (6).</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visibleModules.map(mod => {
+        const isBlue = mod.accent === "blue";
+        const pillBg = isBlue ? "bg-[#00D4FF]/15 text-[#00D4FF] border-[#00D4FF]/40" : "bg-[#FF1F8F]/15 text-[#FF5CAD] border-[#FF1F8F]/40";
+        const filteredItems = q
+          ? mod.items.filter(i => i.name.toLowerCase().includes(q) || i.detail.toLowerCase().includes(q) || mod.title.toLowerCase().includes(q))
+          : mod.items;
+
+        const chips = filteredItems.map(item => {
+          const isActive = item.name === selectedSkillName ? "active" : "";
+          const safeName = item.name.replace(/'/g, "\\'");
+          const safeMod = mod.id.replace(/'/g, "\\'");
+          return `<button type="button" onclick="inspectSkill('${safeMod}', '${safeName}')" class="skill-chip ${isActive}">${item.name}</button>`;
+        }).join("");
+
+        return `
+          <article id="panel-${mod.id}" class="kinetic-card ${mod.tilt} p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+                <span class="px-2.5 py-0.5 rounded border font-mono-tech text-[10.5px] font-extrabold uppercase tracking-[0.18em] ${pillBg}">
+                  ${mod.index}
+                </span>
+                <span class="font-mono-tech text-xs font-bold text-white/40">${mod.items.length} NODES</span>
+              </div>
+
+              <h2 class="mt-4 font-display text-2xl text-white">
+                ${mod.title}
+              </h2>
+
+              <p class="mt-2 text-xs sm:text-[13px] text-[#F5F8FF]/75 leading-relaxed">
+                ${mod.summary}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              ${chips}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function inspectSkill(modId, skillName) {
+      const mod = SKILL_MODULES.find(m => m.id === modId);
+      if (!mod) return;
+      const item = mod.items.find(i => i.name === skillName);
+      if (!item) return;
+
+      selectedSkillName = item.name;
+      document.getElementById("inspector-badge").textContent = mod.index;
+      document.getElementById("inspector-title").textContent = item.name;
+      document.getElementById("inspector-sub").textContent = `${mod.title.toUpperCase()} // VERIFIED NODE`;
+      document.getElementById("inspector-body").textContent = item.detail;
+
+      renderMatrix();
+    }
+
+    function selectDomainNode(groupKey) {
+      filterDomain(groupKey);
+      const mod = SKILL_MODULES.find(m => m.group === groupKey);
+      if (mod && mod.items.length > 0) {
+        inspectSkill(mod.id, mod.items[0].name);
+      }
+    }
+
+    function filterDomain(domainKey) {
+      activeDomain = domainKey;
+      document.querySelectorAll(".domain-btn").forEach(btn => {
+        const isMatch = btn.getAttribute("data-domain") === domainKey;
+        btn.className = isMatch
+          ? "domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#FF1F8F] to-[#2D5BFF] text-white cursor-pointer"
+          : "domain-btn px-3.5 py-1.5 rounded-lg font-mono-tech text-[11px] font-bold uppercase tracking-wider bg-[#0C1236]/90 border border-[#00D4FF]/35 text-[#F5F8FF] hover:border-[#FF1F8F] cursor-pointer";
+      });
+      renderMatrix();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderMatrix();
+    }
+
+    function resetFilters() {
+      searchQuery = "";
+      const input = document.getElementById("skill-search-input");
+      if (input) input.value = "";
+      filterDomain("all");
+      inspectSkill("languages", "Python");
+    }
+
+    window.addEventListener("DOMContentLoaded", renderMatrix);
+  </script>
 </body>
 </html>
