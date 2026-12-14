@@ -3,604 +3,521 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Adhish Bhandari — Acidwave Archive</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Google Fonts: Anton (Heavy Acid Display), Space Grotesk (Tech Sans), JetBrains Mono (Telemetry Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <title>Projects | Adhish Bhandari</title>
+  <style>
+    :root {
+      --acid-void: #030804;
+      --acid-surface: #07120A;
+      --acid-lime: #B8FF00;
+      --acid-neon: #00FF66;
+      --acid-emerald: #0C2614;
+      --acid-border: rgba(184, 255, 0, 0.35);
+    }
 
-  <meta
-    name="description"
-    content="Projects by Adhish Bhandari, including ApplyFlow, DailyDesk, a personal portfolio, Java, Python, web, database, IoT, and data analysis work."
-  />
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <meta property="og:title" content="Projects | Adhish Bhandari" />
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--acid-void);
+      color: #F2FFF5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
 
-  <meta
-    property="og:description"
-    content="Projects by Adhish Bhandari, including ApplyFlow, DailyDesk, a personal portfolio, Java, Python, database, IoT, and data analysis work."
-  />
+    .font-acid-display {
+      font-family: 'Anton', Impact, sans-serif;
+      text-transform: uppercase;
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+    }
 
-  <meta property="og:type" content="website" />
+    .font-mono-acid {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-  <link rel="stylesheet" href="style.css" />
+    /* Acidwave Cyber Grid & Phosphor Glow Background */
+    .acidwave-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(184, 255, 0, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 84% 72%, rgba(0, 255, 102, 0.14) 0%, transparent 48%),
+        linear-gradient(to right, rgba(0, 255, 102, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 255, 0, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    .acid-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 255, 102, 0.025) 4px
+      );
+    }
+
+    /* Header Nav Styling */
+    .nav-item-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(242, 255, 245, 0.8);
+      text-decoration: none;
+      transition: color 0.18s ease, text-shadow 0.18s ease;
+    }
+
+    .nav-item-link:hover,
+    .nav-item-link.active {
+      color: var(--acid-lime);
+      text-shadow: 0 0 14px rgba(184, 255, 0, 0.55);
+    }
+
+    .btn-acid-outline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acid-lime);
+      text-decoration: none;
+      border: 1.5px solid var(--acid-lime);
+      padding: 0.58rem 1.45rem;
+      background: rgba(184, 255, 0, 0.06);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-acid-outline:hover {
+      background: var(--acid-lime);
+      color: #030804;
+      box-shadow: 0 0 28px rgba(184, 255, 0, 0.55);
+    }
+
+    /* Acidwave Chamfered Project Cards */
+    .acid-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(10, 26, 14, 0.92) 0%, rgba(4, 11, 6, 0.96) 100%);
+      border: 1.5px solid rgba(184, 255, 0, 0.28);
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .acid-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--acid-lime);
+      box-shadow: 0 0 34px rgba(0, 255, 102, 0.24);
+    }
+
+    .acid-card:hover .acid-card-title {
+      color: var(--acid-lime);
+      text-shadow: 0 0 16px rgba(184, 255, 0, 0.4);
+    }
+
+    /* Acid Glitch Title Echo */
+    .acid-glitch-title {
+      position: relative;
+      text-shadow:
+        -3px 0px 0px rgba(0, 255, 102, 0.45),
+        3px 0px 0px rgba(184, 255, 0, 0.45);
+    }
+
+    /* Scrolling Acid Marquee */
+    @keyframes acidMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .acid-marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: acidMarquee 22s linear infinite;
+    }
+
+    /* Single-Line Footer Tool Links */
+    .tool-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: rgba(242, 255, 245, 0.9);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease, transform 0.2s ease;
+      padding: 0.2rem 0.25rem;
+    }
+
+    .tool-brand-link:hover {
+      color: var(--acid-lime);
+      transform: translateY(-2px);
+    }
+  </style>
 </head>
+<body class="selection:bg-[#B8FF00] selection:text-[#030804]">
 
-<body>
+  <!-- Acidwave Background Layers -->
+  <div class="acidwave-backdrop"></div>
+  <div class="acid-scanlines"></div>
 
-  <header class="site-header">
-
-    <a
-      href="index.html"
-      class="brand"
-      aria-label="Adhish Bhandari home"
-    >
-      AB.
+  <!-- =========================================================================
+       1. TOP NAVIGATION BAR (Logo = adhish-bh without dot, accesses Home)
+       ========================================================================= -->
+  <header class="relative z-30 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pt-5 pb-3.5 flex items-center justify-between gap-4 border-b border-[#B8FF00]/20 bg-[#030804]/85 backdrop-blur-md sticky top-0">
+    <a href="https://adhish-bh.github.io/portfolio/index.html" class="group flex flex-col items-start focus:outline-none">
+      <div class="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-none text-white group-hover:text-[#B8FF00] transition-colors">
+        adhish-bh
+      </div>
+      <span class="text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.22em] uppercase text-[#00FF66]/80 mt-1">
+        COMPUTING WITH AI STUDENT | ISLINGTON COLLEGE
+      </span>
     </a>
 
-    <nav class="nav" aria-label="Main navigation">
-
-      <a href="about.html">
-        About
-      </a>
-
-      <a href="skills.html">
-        Skills
-      </a>
-
-      <a
-        href="projects.html"
-        class="active"
-        aria-current="page"
-      >
-        Projects
-      </a>
-
-      <a href="contact.html">
-        Contact
-      </a>
-
+    <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 lg:gap-12">
+      <a href="https://adhish-bh.github.io/portfolio/about.html" class="nav-item-link">About</a>
+      <a href="https://adhish-bh.github.io/portfolio/skills.html" class="nav-item-link">Skills</a>
+      <a href="https://adhish-bh.github.io/portfolio/projects.html" class="nav-item-link active">Projects</a>
+      <a href="https://adhish-bh.github.io/portfolio/contact.html" class="nav-item-link">Contact</a>
     </nav>
 
+    <div class="flex items-center">
+      <a href="https://adhish-bh.github.io/portfolio/contact.html" class="btn-acid-outline">
+        <span>Get In Touch</span>
+      </a>
+    </div>
   </header>
 
-  <main>
+  <!-- =========================================================================
+       2. MAIN ACIDWAVE PROJECTS ARCHIVE
+       ========================================================================= -->
+  <main class="relative z-20 flex-1 w-full px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-12 space-y-8">
 
-    <section class="section future-section">
+    <!-- HERO HEADER -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1 bg-[#B8FF00] text-[#030804] font-mono-acid text-[11px] font-extrabold uppercase tracking-[0.2em]">
+          <span>03 // ACIDWAVE BUILD ARCHIVE</span>
+        </div>
 
-      <div class="future-heading">
+        <h1 class="mt-5 font-acid-display acid-glitch-title text-5xl sm:text-7xl xl:text-[5.6rem] text-white">
+          SHIPPED <span class="text-[#B8FF00]">SYSTEMS</span> &amp; <span class="text-[#00FF66]">BUILDS</span>
+        </h1>
 
-        <span>
-          03
-        </span>
-
-        <p>
-          project archive
+        <p class="mt-4 text-sm sm:text-base lg:text-[17px] text-[#E0FFE7]/80 leading-relaxed max-w-3xl">
+          Automated <strong class="text-[#B8FF00]">Databricks &amp; Snowflake ELT pipelines</strong>, explainable <strong class="text-[#00FF66]">XGBoost/LightGBM ML workflows</strong>, containerized <strong class="text-[#B8FF00]">FastAPI Hugging Face inference services</strong>, and full-stack software builds.
         </p>
-
-        <h2>
-          Projects
-        </h2>
-
       </div>
 
-      <div class="project-grid">
-
-        <!-- APPLYFLOW -->
-
-        <article
-          class="project-card featured"
-          id="applyflow"
-        >
-
-          <div class="project-meta">
-
-            <span>
-              Personal Project
-            </span>
-
-            <span>
-              01
-            </span>
-
-          </div>
-
-          <h3>
-            ApplyFlow
-          </h3>
-
-          <p>
-            An internship application tracker built with Angular.
-            ApplyFlow uses a dashboard-style interface to organize
-            applications, track company and role details, manage
-            application statuses and dates, and display useful
-            application insights.
-          </p>
-
-          <p class="project-extra">
-            The project includes Angular routing, reusable components,
-            a popup application form, multiple form field types,
-            validation, CRUD-style interactions, filtering, and local
-            browser storage.
-          </p>
-
-          <div class="project-tools">
-            <span>Angular</span>
-            <span>TypeScript</span>
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>Routing</span>
-            <span>CRUD</span>
-            <span>LocalStorage</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="https://github.com/adhish-bh/Apply-Flow"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- DAILYDESK -->
-
-        <article
-          class="project-card featured"
-          id="dailydesk"
-        >
-
-          <div class="project-meta">
-
-            <span>
-              Personal Project
-            </span>
-
-            <span>
-              02
-            </span>
-
-          </div>
-
-          <h3>
-            DailyDesk
-          </h3>
-
-          <p>
-            A Python desktop productivity application designed to
-            keep daily activities, notes, and calendar-based planning
-            in one place.
-          </p>
-
-          <p class="project-extra">
-            The project focuses on a clean graphical interface,
-            daily task organization, date navigation, note taking,
-            activity tracking, and practical desktop interaction
-            instead of a command-line-only workflow.
-          </p>
-
-          <div class="project-tools">
-            <span>Python</span>
-            <span>Tkinter</span>
-            <span>Desktop GUI</span>
-            <span>Calendar</span>
-            <span>Notes</span>
-            <span>Task Tracking</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="https://github.com/adhish-bh/daily-desk"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- PORTFOLIO -->
-
-        <article
-          class="project-card featured"
-          id="portfolio"
-        >
-
-          <div class="project-meta">
-
-            <span>
-              Personal Project
-            </span>
-
-            <span>
-              03
-            </span>
-
-          </div>
-
-          <h3>
-            Personal Portfolio Website
-          </h3>
-
-          <p>
-            A responsive multi-page portfolio website designed and
-            developed to present my skills, projects, background,
-            and contact information.
-          </p>
-
-          <p class="project-extra">
-            The website includes separate About, Skills, Projects,
-            and Contact pages while maintaining consistent navigation
-            and branding. Each page uses a distinct visual direction,
-            including minimal, brutalist, retro, futuristic, and
-            canvas-inspired styles.
-          </p>
-
-          <div class="project-tools">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>Responsive Design</span>
-            <span>Multi-Page Website</span>
-            <span>GitHub Pages</span>
-            <span>SEO</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="https://adhish-bh.github.io/portfolio/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Live Website
-            </a>
-
-            <a
-              href="https://github.com/adhish-bh/portfolio"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- FITCORE -->
-
-        <article class="project-card">
-
-          <div class="project-meta">
-
-            <span>
-              Second Year
-            </span>
-
-            <span>
-              04
-            </span>
-
-          </div>
-
-          <h3>
-            FitCore Gym Management System
-          </h3>
-
-          <p>
-            A gym management system developed using JSP, HTML, CSS,
-            JDBC, MySQL, and XAMPP.
-          </p>
-
-          <p class="project-extra">
-            The project connected frontend pages with backend logic
-            and a relational database to support basic gym management
-            features and data handling.
-          </p>
-
-          <div class="project-tools">
-            <span>JSP</span>
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JDBC</span>
-            <span>MySQL</span>
-            <span>XAMPP</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="reports/fitcore-report.pdf"
-              target="_blank"
-            >
-              View Report
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- DIWALI SALES -->
-
-        <article class="project-card">
-
-          <div class="project-meta">
-
-            <span>
-              Second Year
-            </span>
-
-            <span>
-              05
-            </span>
-
-          </div>
-
-          <h3>
-            Diwali Sales Data Analysis
-          </h3>
-
-          <p>
-            An introductory data analysis project using Python
-            libraries such as Pandas, NumPy, Seaborn, and Matplotlib.
-          </p>
-
-          <p class="project-extra">
-            The project covered data understanding, preparation,
-            cleaning, exploratory analysis, visualization, statistics,
-            and basic hypothesis testing to identify sales patterns.
-          </p>
-
-          <div class="project-tools">
-            <span>Python</span>
-            <span>Pandas</span>
-            <span>NumPy</span>
-            <span>Seaborn</span>
-            <span>Matplotlib</span>
-            <span>Statistics</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="reports/diwali-sales-analysis-report.pdf"
-              target="_blank"
-            >
-              View Report
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- ART GALLERY -->
-
-        <article class="project-card">
-
-          <div class="project-meta">
-
-            <span>
-              First Year
-            </span>
-
-            <span>
-              06
-            </span>
-
-          </div>
-
-          <h3>
-            Art Gallery Management System
-          </h3>
-
-          <p>
-            A desktop Java application created using AWT and Swing
-            to manage basic art gallery operations through a graphical
-            interface.
-          </p>
-
-          <p class="project-extra">
-            The project strengthened my understanding of event handling,
-            validation, forms, graphical interfaces, inheritance, and
-            object-oriented programming.
-          </p>
-
-          <div class="project-tools">
-            <span>Java</span>
-            <span>AWT</span>
-            <span>Swing</span>
-            <span>OOP</span>
-            <span>Validation</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="reports/art-gallery-report.pdf"
-              target="_blank"
-            >
-              View Report
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- SOUL FOOTWEAR -->
-
-        <article class="project-card">
-
-          <div class="project-meta">
-
-            <span>
-              First Year
-            </span>
-
-            <span>
-              07
-            </span>
-
-          </div>
-
-          <h3>
-            Soul Footwear Website
-          </h3>
-
-          <p>
-            A group footwear website built using HTML, CSS, and
-            JavaScript.
-          </p>
-
-          <p class="project-extra">
-            The website included product sections, navigation,
-            styling, layouts, and basic interactivity. The project
-            also improved my understanding of teamwork, coordination,
-            and dividing frontend tasks.
-          </p>
-
-          <div class="project-tools">
-            <span>Group Project</span>
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Frontend</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="reports/soul-footwear-report.pdf"
-              target="_blank"
-            >
-              View Report
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- STOCK AND BILL GENERATOR -->
-
-        <article class="project-card">
-
-          <div class="project-meta">
-
-            <span>
-              First Year
-            </span>
-
-            <span>
-              08
-            </span>
-
-          </div>
-
-          <h3>
-            Footwear Stock & Bill Generator
-          </h3>
-
-          <p>
-            A Python system created for a footwear company to manage
-            stock records and generate customer bills.
-          </p>
-
-          <p class="project-extra">
-            The project introduced practical file handling,
-            calculations, program flow, stock updates, bill generation,
-            and small-scale business automation.
-          </p>
-
-          <div class="project-tools">
-            <span>Python</span>
-            <span>Billing</span>
-            <span>Stock Management</span>
-            <span>File Handling</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="reports/footwear-stock-bill-report.pdf"
-              target="_blank"
-            >
-              View Report
-            </a>
-
-          </div>
-
-        </article>
-
-        <!-- SMART AGRICULTURE -->
-
-        <article class="project-card">
-
-          <div class="project-meta">
-
-            <span>
-              First Year
-            </span>
-
-            <span>
-              09
-            </span>
-
-          </div>
-
-          <h3>
-            Smart Agriculture IoT System
-          </h3>
-
-          <p>
-            A group IoT and robotics project using ESP32, Arduino,
-            ultrasonic and soil-moisture sensors, an LCD screen,
-            jumper wires, and a breadboard.
-          </p>
-
-          <p class="project-extra">
-            We created a small physical model to demonstrate how the
-            system could monitor agricultural conditions. I worked as
-            the team leader and supported task division, coordination,
-            development, and the final presentation.
-          </p>
-
-          <div class="project-tools">
-            <span>Group Project</span>
-            <span>Team Leader</span>
-            <span>ESP32</span>
-            <span>Arduino</span>
-            <span>Sensors</span>
-            <span>IoT</span>
-          </div>
-
-          <div class="project-links">
-
-            <a
-              href="reports/smart-agriculture-iot-report.pdf"
-              target="_blank"
-            >
-              View Report
-            </a>
-
-          </div>
-
-        </article>
-
+      <!-- Right: Live Counter Box -->
+      <div class="lg:col-span-4 bg-[#07120A]/90 border border-[#B8FF00]/40 p-6 flex items-center justify-between">
+        <div>
+          <div class="font-mono-acid text-[10px] uppercase tracking-[0.2em] text-[#00FF66]">REPOSITORY TELEMETRY</div>
+          <div id="project-count-display" class="mt-1 font-acid-display text-5xl text-[#B8FF00]">12</div>
+          <div class="font-mono-acid text-xs uppercase tracking-wider text-white/70">TOTAL SHIPPED BUILDS</div>
+        </div>
+        <a href="https://github.com/adhish-bh" target="_blank" rel="noopener noreferrer" class="btn-acid-outline">
+          <span>GitHub ↗</span>
+        </a>
       </div>
-
     </section>
+
+    <!-- ACIDWAVE MARQUEE STRIP -->
+    <div class="w-full bg-[#B8FF00] text-[#030804] py-2 overflow-hidden border-y-2 border-[#00FF66]">
+      <div class="acid-marquee-track font-mono-acid text-xs font-extrabold uppercase tracking-[0.24em]">
+        ⚡ SNOWFLAKE-DATABRICKS-ELT ⚡ EPL-INJURY-ML ⚡ HF-INFERENCE-API ⚡ APPLYFLOW ⚡ DAILYDESK ⚡ PERSONAL PORTFOLIO ⚡ SNOWFLAKE-DATABRICKS-ELT ⚡ EPL-INJURY-ML ⚡ HF-INFERENCE-API ⚡
+      </div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <section class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5" id="project-filter-bar">
+        <button type="button" onclick="filterProjects('all')" data-proj-filter="all" class="proj-filter-btn px-4 py-2 font-mono-acid text-xs font-extrabold uppercase tracking-wider bg-[#B8FF00] text-[#030804] cursor-pointer">
+          All Projects (12)
+        </button>
+        <button type="button" onclick="filterProjects('resume')" data-proj-filter="resume" class="proj-filter-btn px-4 py-2 font-mono-acid text-xs font-bold uppercase tracking-wider bg-[#07120A] border border-[#B8FF00]/35 text-[#E0FFE7] hover:border-[#B8FF00] cursor-pointer">
+          Resume Featured (6)
+        </button>
+        <button type="button" onclick="filterProjects('data-ml')" data-proj-filter="data-ml" class="proj-filter-btn px-4 py-2 font-mono-acid text-xs font-bold uppercase tracking-wider bg-[#07120A] border border-[#B8FF00]/35 text-[#E0FFE7] hover:border-[#B8FF00] cursor-pointer">
+          Data &amp; AI/ML
+        </button>
+        <button type="button" onclick="filterProjects('apis-web')" data-proj-filter="apis-web" class="proj-filter-btn px-4 py-2 font-mono-acid text-xs font-bold uppercase tracking-wider bg-[#07120A] border border-[#B8FF00]/35 text-[#E0FFE7] hover:border-[#B8FF00] cursor-pointer">
+          APIs &amp; Web Apps
+        </button>
+        <button type="button" onclick="filterProjects('academic')" data-proj-filter="academic" class="proj-filter-btn px-4 py-2 font-mono-acid text-xs font-bold uppercase tracking-wider bg-[#07120A] border border-[#B8FF00]/35 text-[#E0FFE7] hover:border-[#B8FF00] cursor-pointer">
+          Earlier Builds (6)
+        </button>
+      </div>
+      <span class="font-mono-acid text-[11px] uppercase tracking-widest text-[#00FF66]/80">
+        [ CLICK ANY NODE TO INSPECT ARCHITECTURE ]
+      </span>
+    </section>
+
+    <!-- PROJECTS GRID -->
+    <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
 
   </main>
 
-  <footer>
-    <p>
-      © 2026 Adhish Bhandari. Built with HTML and CSS.
-    </p>
+  <!-- =========================================================================
+       3. PROJECT DETAIL MODAL (ACIDWAVE INSPECTOR)
+       ========================================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="bg-[#061008] border-2 border-[#B8FF00] max-w-xl w-full p-7 sm:p-9 relative shadow-[0_0_50px_rgba(184,255,0,0.25)]">
+      <button type="button" onclick="closeProjectModal()" class="absolute top-4 right-4 w-9 h-9 border border-[#B8FF00]/50 text-[#B8FF00] hover:bg-[#B8FF00] hover:text-[#030804] font-mono-acid font-bold flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <div id="modal-badge" class="font-mono-acid text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#00FF66]"></div>
+      <h3 id="modal-title" class="mt-2 font-acid-display text-3xl sm:text-4xl text-[#B8FF00]"></h3>
+      <p id="modal-desc" class="mt-4 text-sm sm:text-base text-[#E0FFE7]/85 leading-relaxed"></p>
+      <div class="mt-6">
+        <div class="font-mono-acid text-[10px] uppercase tracking-widest text-white/50 mb-2">TECH STACK</div>
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="mt-8 pt-5 border-t border-[#B8FF00]/20 flex items-center justify-between gap-3">
+        <a href="https://github.com/adhish-bh" target="_blank" rel="noopener noreferrer" class="btn-acid-outline">
+          <span>View on GitHub ↗</span>
+        </a>
+        <button type="button" onclick="closeProjectModal()" class="px-5 py-2 bg-[#B8FF00] text-[#030804] font-mono-acid text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. BOTTOM INDUSTRY TOOLS & ECOSYSTEM (SINGLE LINE) + TRADEMARK
+       ========================================================================= -->
+  <footer class="relative z-20 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pb-5 pt-4 bg-[#030804]/90 backdrop-blur-md">
+    <div class="w-full border-t border-[#B8FF00]/25 pt-4 flex items-center justify-between gap-4 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="w-5 h-[2px] bg-[#B8FF00]"></span>
+        <span class="font-mono-acid text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#B8FF00]">
+          INDUSTRY TOOLS &amp; ECOSYSTEM
+        </span>
+      </div>
+
+      <div class="flex items-center justify-end gap-4 lg:gap-6 shrink-0">
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Databricks</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Docker</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://github.com/adhish-bh" target="_blank" rel="noopener noreferrer" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">GitHub</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PySpark</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PyTorch</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Figma</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">PostgreSQL</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">MongoDB</span></a>
+        <span class="h-3.5 w-[1px] bg-[#B8FF00]/25 shrink-0"></span>
+        <a href="https://adhish-bh.github.io/portfolio/skills.html" class="tool-brand-link"><span class="text-sm sm:text-[15px] font-bold tracking-tight">Snowflake</span></a>
+      </div>
+    </div>
+
+    <div class="w-full mt-3 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-acid uppercase tracking-[0.2em] text-white/55">
+      <span>© 2026 Adhish Bhandari™ (adhish-bh). All rights reserved.</span>
+      <span>Made with <strong class="text-[#B8FF00] font-semibold">HTML, CSS &amp; JS</strong></span>
+    </div>
   </footer>
 
+  <script>
+    const PROJECTS = [
+      // 6 Featured Personal Projects from Adhish_Bhandari_Resume.pdf
+      {
+        title: "snowflake-databricks-elt",
+        badge: "DATA ENGINEERING // RESUME",
+        groups: ["resume", "data-ml"],
+        description: "Built an automated weather data pipeline that ingests hourly forecast data and performs idempotent merges into Databricks and Snowflake to create daily analytics tables.",
+        tags: ["Python", "Databricks", "Snowflake", "SQL", "Open-Meteo API"]
+      },
+      {
+        title: "epl-injury-ml",
+        badge: "AI / ML WORKFLOW // RESUME",
+        groups: ["resume", "data-ml"],
+        description: "Created a machine learning workflow that analyzes and predicts English Premier League player injuries with visual explanations of key risk factors.",
+        tags: ["Python", "Scikit-learn", "XGBoost", "LightGBM", "SHAP", "Streamlit"]
+      },
+      {
+        title: "hf-inference-api",
+        badge: "MLOPS & API // RESUME",
+        groups: ["resume", "data-ml", "apis-web"],
+        description: "Designed a containerized FastAPI service running Hugging Face models for single and batch inference with request validation, health checks, and latency tracking.",
+        tags: ["Python", "FastAPI", "Hugging Face", "Docker", "Pydantic"]
+      },
+      {
+        title: "ApplyFlow",
+        badge: "ANGULAR APP // RESUME",
+        groups: ["resume", "apis-web"],
+        description: "Created an internship application tracker with a structured dashboard to manage applications, statuses, dates, and company details.",
+        tags: ["Angular", "TypeScript", "HTML", "CSS"]
+      },
+      {
+        title: "DailyDesk",
+        badge: "PYTHON DESKTOP // RESUME",
+        groups: ["resume", "apis-web"],
+        description: "Built a Python desktop productivity application for tracking daily activities, writing notes, and organizing schedules in one place.",
+        tags: ["Python", "Tkinter", "Desktop GUI"]
+      },
+      {
+        title: "Personal Portfolio",
+        badge: "MULTI-PAGE WEB // RESUME",
+        groups: ["resume", "apis-web"],
+        description: "Designed and developed a multi-page portfolio website to showcase background, skills, projects, and contact information.",
+        tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"]
+      },
+      // Academic & Earlier Portfolio Builds
+      {
+        title: "FitCore Gym Management System",
+        badge: "ACADEMIC // SECOND YEAR",
+        groups: ["apis-web", "academic"],
+        description: "Web application using JSP, JDBC, MySQL, XAMPP, HTML, and CSS to connect frontend logic with a relational database.",
+        tags: ["JSP", "JDBC", "MySQL", "XAMPP", "HTML", "CSS"]
+      },
+      {
+        title: "Diwali Sales Data Analysis",
+        badge: "DATA ANALYSIS // SECOND YEAR",
+        groups: ["data-ml", "academic"],
+        description: "Data analysis project covering data cleaning, exploratory data analysis (EDA), visualization, and hypothesis testing.",
+        tags: ["Python", "Pandas", "NumPy", "Seaborn", "Matplotlib", "Statistics"]
+      },
+      {
+        title: "Art Gallery Management System",
+        badge: "JAVA DESKTOP // FIRST YEAR",
+        groups: ["apis-web", "academic"],
+        description: "Java desktop application built using AWT and Swing focusing on OOP principles, event handling, and form validation.",
+        tags: ["Java", "AWT", "Swing", "OOP", "Validation"]
+      },
+      {
+        title: "Soul Footwear Website",
+        badge: "FRONTEND GROUP // FIRST YEAR",
+        groups: ["apis-web", "academic"],
+        description: "Group project building a footwear e-commerce prototype with product showcases and interactive navigation.",
+        tags: ["HTML", "CSS", "JavaScript", "Frontend"]
+      },
+      {
+        title: "Footwear Stock & Bill Generator",
+        badge: "PYTHON CLI // FIRST YEAR",
+        groups: ["apis-web", "academic"],
+        description: "Python application for stock inventory management and automated customer invoice generation.",
+        tags: ["Python", "Billing", "Stock Management", "File Handling"]
+      },
+      {
+        title: "Smart Agriculture IoT System",
+        badge: "IOT TEAM LEADER // FIRST YEAR",
+        groups: ["data-ml", "academic"],
+        description: "Group IoT project using ESP32, Arduino, ultrasonic and soil-moisture sensors, LCD display, and hardware breadboarding.",
+        tags: ["ESP32", "Arduino", "Sensors", "Hardware"]
+      }
+    ];
+
+    let activeProjectFilter = "all";
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const countEl = document.getElementById("project-count-display");
+      if (!grid) return;
+
+      const filtered = activeProjectFilter === "all"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.groups.includes(activeProjectFilter));
+
+      if (countEl) {
+        countEl.textContent = String(filtered.length).padStart(2, "0");
+      }
+
+      grid.innerHTML = filtered.map((proj) => {
+        const idx = PROJECTS.indexOf(proj);
+        const tagPills = proj.tags.map(t =>
+          `<span class="px-2.5 py-1 bg-[#0C2614] border border-[#00FF66]/35 font-mono-acid text-[10px] font-semibold text-[#B8FF00]">${t}</span>`
+        ).join("");
+
+        return `
+          <article onclick="openProjectModal(${idx})" class="acid-card p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#B8FF00]/20">
+                <span class="font-mono-acid text-[10px] font-bold uppercase tracking-[0.18em] text-[#00FF66]">
+                  ${proj.badge}
+                </span>
+                <span class="font-mono-acid text-xs font-bold text-[#B8FF00]">[↗]</span>
+              </div>
+
+              <h2 class="acid-card-title mt-4 font-acid-display text-2xl sm:text-3xl text-white transition-colors">
+                ${proj.title}
+              </h2>
+
+              <p class="mt-3 text-xs sm:text-sm text-[#E0FFE7]/75 leading-relaxed">
+                ${proj.description}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#B8FF00]/15 flex flex-wrap gap-1.5">
+              ${tagPills}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterProjects(filterKey) {
+      activeProjectFilter = filterKey;
+      document.querySelectorAll(".proj-filter-btn").forEach(btn => {
+        const isMatch = btn.getAttribute("data-proj-filter") === filterKey;
+        btn.className = isMatch
+          ? "proj-filter-btn px-4 py-2 font-mono-acid text-xs font-extrabold uppercase tracking-wider bg-[#B8FF00] text-[#030804] cursor-pointer"
+          : "proj-filter-btn px-4 py-2 font-mono-acid text-xs font-bold uppercase tracking-wider bg-[#07120A] border border-[#B8FF00]/35 text-[#E0FFE7] hover:border-[#B8FF00] cursor-pointer";
+      });
+      renderProjects();
+    }
+
+    function openProjectModal(index) {
+      const proj = PROJECTS[index];
+      if (!proj) return;
+      document.getElementById("modal-badge").textContent = proj.badge;
+      document.getElementById("modal-title").textContent = proj.title;
+      document.getElementById("modal-desc").textContent = proj.description;
+      document.getElementById("modal-tags").innerHTML = proj.tags.map(t =>
+        `<span class="px-3 py-1 bg-[#0C2614] border border-[#B8FF00]/50 font-mono-acid text-xs font-bold text-[#B8FF00]">${t}</span>`
+      ).join("");
+
+      const modal = document.getElementById("project-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("project-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    window.addEventListener("DOMContentLoaded", renderProjects);
+  </script>
 </body>
 </html>
